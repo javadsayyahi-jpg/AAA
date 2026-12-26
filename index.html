@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>واژه‌یار | یادگیری لغات با لایتنر</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e5e9f1;--primary:#3157d5;--primary2:#2445b4;--good:#16845b;--bad:#c34b50;--shadow:0 12px 32px #24345b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.7}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 15px;background:var(--primary);color:white;font-weight:700}button:hover{background:var(--primary2)}button.secondary{background:#edf1ff;color:#2445b4}button.ghost{background:#f1f3f7;color:#344054}button.danger{background:#fff0f0;color:var(--bad)}button.good{background:#e8f7f0;color:var(--good)}.app{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#3157d5,#7895ff);display:grid;place-items:center;color:white;font-size:24px}.brand h1{font-size:21px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{background:#e9edf7;color:#46536b}.tab.active{background:var(--primary);color:#fff}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}.stat .hint{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h2{font-size:17px;margin:0}.card h2,.card h3{margin-top:0}.muted{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;color:#46536b;font-weight:700}input,select,textarea{border:1px solid #dce2ec;border-radius:11px;padding:11px;background:#fff;color:var(--ink);width:100%;outline:none}input:focus,textarea:focus,select:focus{border-color:#7892ef;box-shadow:0 0 0 3px #3157d51a}textarea{min-height:75px;resize:vertical}.word{font-size:clamp(30px,6vw,46px);font-weight:800;direction:ltr;text-align:center;line-height:1.3;margin:12px 0}.ipa{text-align:center;color:var(--muted);direction:ltr}.meaning{text-align:center;font-size:25px;font-weight:700;margin:10px}.example{text-align:center;color:var(--muted);direction:ltr}.review-card{max-width:650px;margin:15px auto;text-align:center;padding:28px}.progress{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--primary);width:0}.list{display:grid;gap:9px}.wordrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.wordrow .en{font-weight:800;direction:ltr;text-align:left}.pill{font-size:11px;background:#edf1ff;color:#3157d5;padding:4px 9px;border-radius:30px;white-space:nowrap}.pill.red{background:#fff0f0;color:var(--bad)}.pill.green{background:#e8f7f0;color:var(--good)}.empty{text-align:center;padding:30px;color:var(--muted)}.barrow{display:grid;grid-template-columns:75px 1fr 35px;gap:10px;align-items:center;margin:12px 0}.bar{height:12px;border-radius:20px;background:#edf0f6;overflow:hidden}.bar i{display:block;height:100%;background:#6b83e5}.notice{padding:12px 14px;border-radius:12px;background:#fff8e7;color:#77530b;font-size:13px;margin:12px 0}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;margin:30px 0 10px}
+@media(max-width:760px){.app{padding:14px}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}.section-head{align-items:flex-start;flex-direction:column}.review-card{padding:20px}.wordrow{align-items:flex-start}.wordrow .actions{justify-content:flex-end}.stat{padding:13px}.stat strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">Aa</div><div><h1>واژه‌یار</h1><p>یادگیری ماندگار لغات انگلیسی با روش لایتنر</p></div></div>
+ <button class="ghost" id="exportBtn">خروجی پشتیبان</button>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="home">داشبورد</button>
+ <button class="tab" data-tab="study">مرور و یادگیری</button>
+ <button class="tab" data-tab="words">بانک لغات</button>
+ <button class="tab" data-tab="add">افزودن لغت</button>
+ <button class="tab" data-tab="settings">تنظیمات و پشتیبان</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+ <div class="grid">
+  <div class="stat"><small>کل لغات</small><strong id="sTotal">0</strong><span class="hint">در بانک شخصی شما</span></div>
+  <div class="stat"><small>آماده مرور امروز</small><strong id="sDue">0</strong><span class="hint">شامل مرورهای عقب‌افتاده</span></div>
+  <div class="stat"><small>یادگرفته‌شده</small><strong id="sLearned">0</strong><span class="hint">رسیده به جعبه پنجم</span></div>
+  <div class="stat"><small>مرورهای انجام‌شده امروز</small><strong id="sToday">0</strong><span class="hint">تعداد پاسخ‌های ثبت‌شده</span></div>
+ </div>
+ <div class="section-head"><h2>برنامه امروز</h2><button onclick="showTab('study')">شروع مرور</button></div>
+ <div class="card">
+  <div id="todaySummary" class="muted">هنوز لغتی اضافه نکرده‌اید. از بخش «افزودن لغت» شروع کنید.</div>
+  <div class="progress" style="margin-top:14px"><span id="todayProgress"></span></div>
+ </div>
+ <div class="section-head"><h2>توزیع لغات در جعبه‌ها</h2></div>
+ <div class="card" id="boxStats"></div>
+ <div class="notice">یادآوری: این نسخه اطلاعات را در همین مرورگر و روی همین دستگاه ذخیره می‌کند. برای انتقال به دستگاه دیگر، از خروجی پشتیبان استفاده کنید.</div>
+</section>
+<section id="study" class="panel">
+ <div class="section-head"><h2>مرور هوشمند امروز</h2><span class="muted" id="queueCount">0 لغت در صف</span></div>
+ <div class="card review-card" id="studyCard">
+  <div class="muted" id="studyMeta">برای شروع، دکمه زیر را بزنید.</div>
+  <div class="word" id="studyWord">Ready?</div>
+  <div class="ipa" id="studyIpa"></div>
+  <div id="answerArea" class="hidden">
+   <div class="meaning" id="studyMeaning"></div>
+   <div class="example" id="studyExample"></div>
+   <div class="muted" id="studyTranslation" style="margin-top:7px"></div>
+  </div>
+  <div class="actions" style="justify-content:center;margin-top:22px" id="studyActions">
+   <button id="startReview">شروع مرور</button>
+  </div>
+ </div>
+ <p class="muted" style="text-align:center;font-size:12px">ابتدا معنی را در ذهن خود به یاد بیاورید؛ سپس پاسخ را نمایش دهید و میزان تسلط خود را صادقانه ارزیابی کنید.</p>
+</section>
+<section id="words" class="panel">
+ <div class="section-head"><h2>بانک لغات من</h2><div class="actions"><input id="searchWords" placeholder="جست‌وجو..." style="width:190px"><select id="filterBox" style="width:145px"><option value="all">همه جعبه‌ها</option><option value="1">جعبه ۱</option><option value="2">جعبه ۲</option><option value="3">جعبه ۳</option><option value="4">جعبه ۴</option><option value="5">جعبه ۵</option></select></div></div>
+ <div id="wordList" class="list"></div>
+</section>
+<section id="add" class="panel">
+ <div class="section-head"><h2 id="formTitle">افزودن لغت جدید</h2></div>
+ <div class="card">
+  <form id="wordForm" class="formgrid">
+   <input type="hidden" id="editId">
+   <div class="field"><label for="en">کلمه انگلیسی *</label><input id="en" required dir="ltr" placeholder="Sustainable"></div>
+   <div class="field"><label for="fa">معنی فارسی *</label><input id="fa" required placeholder="پایدار، ماندگار"></div>
+   <div class="field"><label for="ipa">تلفظ (IPA) - اختیاری</label><input id="ipa" dir="ltr" placeholder="/səˈsteɪ.nə.bəl/"></div>
+   <div class="field"><label for="pos">نوع کلمه</label><select id="pos"><option value="">انتخاب نشده</option><option>اسم (Noun)</option><option>فعل (Verb)</option><option>صفت (Adjective)</option><option>قید (Adverb)</option><option>عبارت (Phrase)</option><option>سایر</option></select></div>
+   <div class="field full"><label for="example">مثال انگلیسی</label><input id="example" dir="ltr" placeholder="Sustainable development is important."></div>
+   <div class="field full"><label for="translation">ترجمه مثال</label><input id="translation" placeholder="توسعه پایدار اهمیت دارد."></div>
+   <div class="field"><label for="category">دسته‌بندی</label><input id="category" placeholder="عمومی، کسب‌وکار، فنی..."></div>
+   <div class="field"><label for="notes">یادداشت</label><input id="notes" placeholder="نکته یا مترادف"></div>
+   <div class="field full actions"><button type="submit" id="saveWord">ذخیره لغت</button><button type="button" class="ghost" id="clearForm">پاک کردن فرم</button></div>
+  </form>
+ </div>
+ <div class="section-head"><h2>ورود گروهی سریع</h2></div>
+ <div class="card">
+  <p class="muted" style="font-size:13px">در هر خط یک لغت بنویسید؛ قالب هر خط: کلمه انگلیسی، معنی فارسی. جداکننده می‌تواند ویرگول انگلیسی یا تب باشد.</p>
+  <textarea id="bulkInput" dir="auto" placeholder="Sustainable, پایدار&#10;Improve, بهبود دادن&#10;Reliable, قابل اعتماد"></textarea>
+  <button id="bulkAdd" style="margin-top:10px">افزودن لغات</button>
+ </div>
+</section>
+<section id="settings" class="panel">
+ <div class="section-head"><h2>تنظیمات مرور</h2></div>
+ <div class="card">
+  <p>فواصل پیش‌فرض مرور بر اساس جعبه:</p>
+  <div class="formgrid">
+   <div class="field"><label>جعبه ۱ (روز)</label><input type="number" min="1" id="d1" value="1"></div>
+   <div class="field"><label>جعبه ۲ (روز)</label><input type="number" min="1" id="d2" value="2"></div>
+   <div class="field"><label>جعبه ۳ (روز)</label><input type="number" min="1" id="d3" value="4"></div>
+   <div class="field"><label>جعبه ۴ (روز)</label><input type="number" min="1" id="d4" value="8"></div>
+   <div class="field"><label>جعبه ۵ (روز)</label><input type="number" min="1" id="d5" value="16"></div>
+   <div class="field"><label>حداکثر لغت جدید در روز</label><input type="number" min="1" max="200" id="dailyNew" value="10"></div>
+  </div>
+  <button id="saveSettings" style="margin-top:14px">ذخیره تنظیمات</button>
+ </div>
+ <div class="section-head"><h2>پشتیبان‌گیری و بازیابی</h2></div>
+ <div class="card">
+  <p class="muted">از اطلاعات خود فایل JSON تهیه کنید یا نسخه پشتیبان قبلی را بازیابی کنید.</p>
+  <div class="actions"><button id="exportBtn2">دانلود فایل پشتیبان</button><label class="tab" style="display:inline-flex;align-items:center;cursor:pointer">بازیابی فایل<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+  <div class="notice">بازیابی، اطلاعات فعلی را با اطلاعات فایل انتخابی جایگزین می‌کند.</div>
+  <button class="danger" id="clearAll">حذف تمام لغات و اطلاعات</button>
+ </div>
+ <div class="section-head"><h2>درباره روش لایتنر</h2></div>
+ <div class="card muted" style="font-size:13px">با پاسخ صحیح، لغت یک جعبه جلو می‌رود و موعد مرور بعدی آن بر اساس فاصله جعبه جدید تنظیم می‌شود. با پاسخ اشتباه، لغت به جعبه اول برمی‌گردد. لغات جعبه پنجم نیز هر ۱۶ روز (قابل تنظیم) مرور می‌شوند. زمان‌بندی این نسخه یک پیاده‌سازی ساده و قابل تنظیم از لایتنر است.</div>
+</section>
+</main>
+<div class="footer">واژه‌یار · نسخه اولیه قابل استفاده · داده‌ها روی همین دستگاه ذخیره می‌شوند</div>
+</div>
+<script>
+const KEY='vajeyar_leitner_v1';
+const defaultState={words:[],settings:{intervals:[1,2,4,8,16],dailyNew:10},reviews:[]};
+let state=load(), queue=[], current=null, revealed=false;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.words)?{...defaultState,...x,settings:{...defaultState.settings,...x.settings}}:structuredClone(defaultState)}catch{return structuredClone(defaultState)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function dayStart(d=new Date()){return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
+function addDays(ts,n){return ts+n*86400000}
+function due(w){return w.nextAt<=Date.now()}
+function todayReviews(){return state.reviews.filter(r=>r.at>=dayStart()).length}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='study')prepareQueue();if(id==='add')resetForm()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderAll(){renderDashboard();renderWords()}
+function renderDashboard(){
+ const dueCount=state.words.filter(due).length, learned=state.words.filter(w=>w.box===5).length;
+ sTotal.textContent=state.words.length;sDue.textContent=dueCount;sLearned.textContent=learned;sToday.textContent=todayReviews();
+ const done=todayReviews(), target=Math.max(1,dueCount+done);
+ todaySummary.textContent=state.words.length?`${dueCount} لغت برای مرور آماده است. ${done} مرور امروز ثبت شده است.`:'هنوز لغتی اضافه نکرده‌اید. از بخش «افزودن لغت» شروع کنید.';
+ todayProgress.style.width=Math.min(100,done/target*100)+'%';
+ boxStats.innerHTML=[1,2,3,4,5].map(n=>{let count=state.words.filter(w=>w.box===n).length;return `<div class="barrow"><b>جعبه ${n}</b><div class="bar"><i style="width:${state.words.length?count/state.words.length*100:0}%"></i></div><span>${count}</span></div>`}).join('');
+}
+function renderWords(){
+ const q=(searchWords.value||'').trim().toLowerCase(), f=filterBox.value;
+ let arr=state.words.filter(w=>(f==='all'||String(w.box)===f)&&(!q||[w.en,w.fa,w.category,w.example].join(' ').toLowerCase().includes(q)));
+ wordList.innerHTML=arr.length?arr.sort((a,b)=>a.en.localeCompare(b.en)).map(w=>`<div class="wordrow"><div style="min-width:0"><div class="en">${esc(w.en)}</div><div>${esc(w.fa)}</div><small class="muted">${esc(w.category||'بدون دسته‌بندی')} · جعبه ${w.box} · ${due(w)?'<span style="color:#c34b50">آماده مرور</span>':'مرور بعدی: '+new Date(w.nextAt).toLocaleDateString('fa-IR')}</small></div><div class="actions"><button class="ghost" onclick="editWord('${w.id}')">ویرایش</button><button class="danger" onclick="deleteWord('${w.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لغتی با این مشخصات پیدا نشد.</div>';
+}
+searchWords.addEventListener('input',renderWords);filterBox.addEventListener('change',renderWords);
+function resetForm(){wordForm.reset();editId.value='';formTitle.textContent='افزودن لغت جدید';saveWord.textContent='ذخیره لغت'}
+clearForm.onclick=resetForm;
+wordForm.addEventListener('submit',e=>{e.preventDefault();let id=editId.value, old=state.words.find(w=>w.id===id);let en= document.getElementById('en').value.trim(),fa=document.getElementById('fa').value.trim();if(!en||!fa)return;
+ if(state.words.some(w=>w.en.toLowerCase()===en.toLowerCase()&&w.id!==id)){alert('این کلمه قبلاً ثبت شده است.');return}
+ const data={id:id||uid(),en,fa,ipa:ipa.value.trim(),pos:pos.value,example:example.value.trim(),translation:translation.value.trim(),category:category.value.trim(),notes:notes.value.trim(),box:old?.box||1,correct:old?.correct||0,wrong:old?.wrong||0,createdAt:old?.createdAt||Date.now(),lastAt:old?.lastAt||null,nextAt:old?.nextAt||Date.now()};
+ if(old)state.words=state.words.map(w=>w.id===id?data:w);else state.words.push(data);save();resetForm();showTab('words')});
+function editWord(id){let w=state.words.find(x=>x.id===id);if(!w)return;showTab('add');editId.value=w.id;en.value=w.en;fa.value=w.fa;ipa.value=w.ipa||'';pos.value=w.pos||'';example.value=w.example||'';translation.value=w.translation||'';category.value=w.category||'';notes.value=w.notes||'';formTitle.textContent='ویرایش لغت';saveWord.textContent='ذخیره تغییرات'}
+function deleteWord(id){if(confirm('این لغت حذف شود؟')){state.words=state.words.filter(w=>w.id!==id);save()}}
+bulkAdd.onclick=()=>{let lines=bulkInput.value.split(/\n/);let added=0;for(let line of lines){let parts=line.split(/[,،\t;|]/);if(parts.length<2)continue;let en=parts[0].trim(),fa=parts.slice(1).join(' ').trim();if(!en||!fa||state.words.some(w=>w.en.toLowerCase()===en.toLowerCase()))continue;state.words.push({id:uid(),en,fa,ipa:'',pos:'',example:'',translation:'',category:'',notes:'',box:1,correct:0,wrong:0,createdAt:Date.now(),lastAt:null,nextAt:Date.now()});added++}bulkInput.value='';save();alert(`${added} لغت اضافه شد.`)};
+function prepareQueue(){queue=state.words.filter(due).sort((a,b)=>a.box-b.box||a.nextAt-b.nextAt);let newWords=state.words.filter(w=>w.box===1&&!w.lastAt).length;let cap=state.settings.dailyNew; // new words are already due; cap only newly added cards
+ let oldDue=queue.filter(w=>w.lastAt||w.box>1), fresh=queue.filter(w=>!w.lastAt&&w.box===1);
+ queue=[...oldDue,...fresh.slice(0,Math.max(0,cap))];current=null;revealed=false;queueCount.textContent=queue.length+' لغت در صف';showNextCard()}
+function showNextCard(){current=queue.shift()||null;revealed=false;answerArea.classList.add('hidden');if(!current){studyMeta.textContent='جلسه مرور تمام شد';studyWord.textContent='آفرین!';studyIpa.textContent='';studyActions.innerHTML='<button onclick="prepareQueue()">بررسی دوباره</button>';queueCount.textContent='۰ لغت باقی‌مانده';return}
+ studyMeta.textContent=`جعبه ${current.box} · ${queue.length+1} لغت در این نوبت`;studyWord.textContent=current.en;studyIpa.textContent=current.ipa||'';studyActions.innerHTML='<button id="revealBtn">نمایش معنی</button>';document.getElementById('revealBtn').onclick=revealAnswer;queueCount.textContent=(queue.length+1)+' لغت در صف'}
+function revealAnswer(){if(!current)return;revealed=true;studyMeaning.textContent=current.fa;studyExample.textContent=current.example||'';studyTranslation.textContent=current.translation||'';answerArea.classList.remove('hidden');studyActions.innerHTML='<button class="danger" id="wrongBtn">بلد نبودم</button><button class="good" id="rightBtn">بلد بودم</button>';wrongBtn.onclick=()=>grade(false);rightBtn.onclick=()=>grade(true)}
+function grade(ok){if(!current||!revealed)return;let w=state.words.find(x=>x.id===current.id);if(!w)return;let now=Date.now();w.lastAt=now;if(ok){w.correct++;w.box=Math.min(5,w.box+1)}else{w.wrong++;w.box=1}w.nextAt=addDays(dayStart(new Date()),state.settings.intervals[w.box-1]);state.reviews.push({id:w.id,at:now,ok,box:w.box});save();showNextCard()}
+startReview.onclick=prepareQueue;
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='vajeyar-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
+exportBtn.onclick=exportData;exportBtn2.onclick=exportData;
+function loadSettings(){state.settings.intervals.forEach((v,i)=>document.getElementById('d'+(i+1)).value=v);dailyNew.value=state.settings.dailyNew}
+saveSettings.onclick=()=>{let vals=[1,2,3,4,5].map(i=>Math.max(1,Number(document.getElementById('d'+i).value)||1));state.settings={intervals:vals,dailyNew:Math.max(1,Number(dailyNew.value)||10)};save();alert('تنظیمات ذخیره شد.')}
+importFile.onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.words))throw Error();if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){state={...defaultState,...data};save();loadSettings();alert('بازیابی با موفقیت انجام شد.')}}catch{alert('فایل انتخاب‌شده معتبر نیست.')}e.target.value=''}
+clearAll.onclick=()=>{if(confirm('تمام لغات و سوابق مرور حذف شوند؟ این کار قابل بازگشت نیست.')){state=structuredClone(defaultState);save();loadSettings();prepareQueue()}}
+if('speechSynthesis' in window){let speakBtn=document.createElement('button');speakBtn.className='ghost';speakBtn.textContent='🔊 شنیدن تلفظ';speakBtn.onclick=()=>{if(!current)return;let u=new SpeechSynthesisUtterance(current.en);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)};studyActions.appendChild(speakBtn)}
+loadSettings();renderAll();prepareQueue();
+</script>
+</body>
+</html>
